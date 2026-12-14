@@ -1,2 +1,5 @@
 name: Jagadeeshwar Reddy Etukala
-affiliation: IPK, FAIRagro
+socials:
+  - icon: simple-icons:orcid
+    href: https://orcid.org/0009-0005-5656-3333
+affiliation: IPK, ELIXIR, de.NBI
