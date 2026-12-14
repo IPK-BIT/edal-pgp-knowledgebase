@@ -1,28 +1,75 @@
 ---
 title: e!DAL-PGP Search
-lastUpdated: 2025-12-02
-sidebar:
-  order: 1
+description: How to find datasets and files in the e!DAL-PGP repository with keywords, filters and the advanced search.
+lastUpdated: 2026-12-14
 ---
 
-In e!DAL-PGP's [search page](https://doi.ipk-gatersleben.de/search) users can search for dataset records.
+On the e!DAL-PGP [search page](https://edal-pgp-web.ipk-gatersleben.de/search) you can find published datasets and the files they contain.
 
-![](@images/pgp-repository/pgp_search_1.png)
+![The e!DAL-PGP search page with the search bar, the collapsed advanced search, the filters on the left and the dataset results on the right](@images/pgp-repository/search1.png)
 
-For precise searching there are interface elements that will be displayed when the "advanced" button is clicked (see red highlighted part in the upper image). The shown elements enable to build a query out of multiple components. To find results with approximate matching information the fuzzy check box should be checked otherwise it will result in an exact search. The type of information which the query should match can also be selected. Finally one can select if results must or must not contain the search term. The "+" button adds the query to a list and starts a search. Alternatively the "search" button and the enter key can be used for searching.
+## Keyword search
 
-![](@images/pgp-repository/pgp_search_2.png)
+Type one or more words into the search bar (e.g. `barley`) and press **Search** or the enter key.
 
-The picture above shows the results of an example query with the following attributes [fuzzy = yes, type = title, search term = gen, must occur]. The query got parsed to a valid Lucene query according to the [Lucene Query Parser Syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) and is displayed in a list (See the red marked area). This list is used to show all entered queries in separate boxes that can be deleted individually with the contained "x" button. The results of a query are displayed in a table with elements to control the displayed page. The right upper corner shows information about which results are displayed and how many results were found that match the current listed queries.
+- Each word becomes its own keyword, and a result has to match **all** of them.
+- To search for an exact phrase, put it in double quotes, e.g. `"gene annotation"`.
+- Keywords are searched in all metadata fields (title, creator, contributor, subject, description, …).
 
-![](@images/pgp-repository/pgp_search_3.png)
+Every keyword, filter and condition you add is shown as a chip below the search bar, e.g. `Keyword: barley`. Click the **✕** on a chip to remove it, or **Clear all** to start over.
 
-There are also interface elements that allow to search more quickly. The search bar let’s a user search for a simple term, multiple terms separated with whitespaces or even complex queries (that fulfill the [Lucene Query Parser Syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) ). The search starts when the "search" button has been clicked or enter has been pressed. To reset the results, entered queries and other options there is the "Clear filters" button.
+![A keyword search for "barley mascher": both words appear as keyword chips below the search bar and the results are narrowed to 33 datasets](@images/pgp-repository/search2.png)
 
-![](@images/pgp-repository/pgp_search_4.png)
+## Datasets and files
 
-The User Interface also offers options to filter the results (see the red marked area in the upper image). The first elements enable to filter for the result type (Dataset, file, directory). The next filter can be used to filter for the year of creation. The next two options can only be used for file searching and enable to filter for the file size and the file type. Finally there is a list of possible search terms listed in different categories. After every search term there is a number which represents how many results this search term in addition to the current list of queries and filters would yield. With a click it will be parsed to a query, added to the list of queries and new search is started.
+Use the tabs above the results to choose what you want to find:
 
-![](@images/pgp-repository/pgp_search_5.png)
+- **Datasets** shows published datasets with their title, year, type and DOI.
+- **Files** shows single files with their name, file type, size and year, and the dataset they belong to. The **File page** link opens the file directly. A file search can take a few seconds; you can stop it with **Cancel**.
 
-The bold "More (x)" in each category will display a dialogue window with a mouse click (see upper image). This window enables the user to browse all available search terms of a category that yield at least 1 result when combined with the existing queries and filters. A search term can be added to the existing queries with a click. The list is initially sorted by the number of results "Hits" but it can also be sorted lexicographically with the radio button "Search terms" at the top of the dialogue.
+Next to **Search in** you can choose where the keywords are searched:
+
+- **Metadata** (default) searches the metadata of the datasets.
+- **Content** searches inside the files. It is only available on the **Files** tab, and only a few files have indexed content, so expect few hits. For each file found, a short text excerpt with the matching words highlighted is shown.
+
+![The Files tab with a content search for "Morex": each file shows its name, type, size, year, a File page link, an excerpt with the highlighted match and the dataset it belongs to](@images/pgp-repository/search5.png)
+
+## Filters
+
+The **Filters** panel (left of the results; on small screens behind the **Filters** button) lists values from the current results, grouped by category:
+
+- **Creator**, **Contributor** and **Subject** for datasets and files
+- **Filetype** for files only
+- **Title** and **Description** under **Advanced filters**
+
+The number next to each value tells you how many results it has. Tick a value to add it as a filter. It then appears as a chip below the search bar, e.g. `Creator: Martin Mascher`. If you select several values, a result has to match all of them. Each list first shows the ten most frequent values; **Show more** reveals more of them, and long lists have a box to filter the values by name.
+
+![The filters Subject "barley", Creator "Martin Mascher" and Contributor "Nils Stein" are selected and shown as chips below the search bar; 7 datasets match](@images/pgp-repository/search4.png)
+
+## Advanced search
+
+Open **Advanced search** above the results (on small screens, the **Advanced search** button) to narrow the search with conditions on single fields. These conditions apply in addition to the keywords and filters.
+
+Click **Add row** for each condition (up to ten) and set:
+
+- **Field**: *All fields*, *Title*, *Creator*, *Contributor*, *Subject*, *Description* or *Start year*. On the **Files** tab also *File type* and *Content*.
+- **Match**:
+  - *must match*: the result has to contain the term.
+  - *must not match*: the result must not contain the term.
+  - *any of*: all "any of" rows form one group, and at least one of them has to match.
+- **Term**: a word, or several words for an exact phrase. `barl*` is a wildcard. For *Start year*, enter a year (`2020`) or a range (`2015-2020`).
+- **Fuzzy**: also finds similar spellings. Not available for phrases, wildcards and years.
+
+While you edit, the builder counts how many results the conditions would give and marks rows it cannot understand. Click **Apply** to run the search. Each condition then appears as a chip, e.g. `Title: Barley (fuzzy)` or `NOT Subject: wheat`.
+
+![The advanced search with two rows, a fuzzy search for "Barley" in the title and "Mascher" as creator; the builder shows that 17 datasets would match](@images/pgp-repository/search3.png)
+
+## Results
+
+The line above the results shows how many datasets or files were found and which page you are on. Use **Per page** to show 10, 20, 50 or 100 results at a time, and the arrows or page numbers above and below the list to move between pages.
+
+Click a DOI to open the dataset's landing page with its citation, files and metadata.
+
+:::tip
+The current search, including keywords, filters, conditions and page, is stored in the address of the page. You can bookmark it or send the link to colleagues.
+:::
