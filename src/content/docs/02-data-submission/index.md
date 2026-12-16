@@ -6,7 +6,7 @@ sidebar:
   order: 0
 prev: false
 ---
-Here we explain how to submit data to e!DAL-PGP using the e!DAL-PGP Web Submission tool. 
+Here we explain how to submit data to e!DAL-PGP using the [e!DAL-PGP Web Submission tool](https://edal-pgp-web.ipk-gatersleben.de/submit).
 ## Authentication
 To start a submission, you must authenticate yourself. The system supports two login methods:
 * **Keycloak:** For institutional users (e.g. IPK staff).
